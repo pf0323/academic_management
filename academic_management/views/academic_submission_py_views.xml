@@ -1,0 +1,58 @@
+<odoo>
+    <record id="view_academic_submission_tree" model="ir.ui.view">
+        <field name="name">academic.submission.tree</field>
+        <field name="model">academic.submission</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="assignment_id"/>
+                <field name="student_id"/>
+                <field name="submission_date"/>
+                <field name="grade"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_academic_submission_form" model="ir.ui.view">
+        <field name="name">academic.submission.form</field>
+        <field name="model">academic.submission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_grade" type="object" string="Grade" states="submitted"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="assignment_id"/>
+                        <field name="student_id"/>
+                        <field name="submission_date"/>
+                    </group>
+
+                    <group>
+                        <field name="file"/>
+                        <field name="file_name"/>
+                        <field name="note"/>
+                    </group>
+
+                    <group>
+                        <field name="grade"/>
+                        <field name="graded_by"/>
+                        <field name="grade_date"/>
+                    </group>
+
+                    <group>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_academic_submissions" model="ir.actions.act_window">
+        <field name="name">Submissions</field>
+        <field name="res_model">academic.submission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+

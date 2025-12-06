@@ -1,0 +1,9 @@
+<odoo>
+    <menuitem id="menu_academic_root" name="Academic Management"/>
+
+    <menuitem id="menu_academic_assignments" parent="menu_academic_root" name="Assignments" action="action_academic_assignments"/>
+
+    <menuitem id="menu_academic_submissions" parent="menu_academic_root" name="Submissions" action="action_academic_submissions"/>
+
+    <menuitem id="menu_academic_attachments" parent="menu_academic_root" name="Attachments" action="action_academic_attachments"/>
+</odoo>
